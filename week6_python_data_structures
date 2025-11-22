@@ -1,0 +1,41 @@
+# Dictionary to store user information
+users = {}
+
+# Loop until we have 10 users OR a secret message is entered
+while len(users) < 10:
+    print("\nEnter user information (type 'stop' as name to quit):")
+    
+    name = input("Enter Name: ").strip()
+    if name.lower() == "stop":   # Secret message to stop early
+        print("Secret exit triggered. Ending program...")
+        break
+
+    age_input = input("Enter Age: ").strip()
+    if not age_input.isdigit():
+        print("Invalid age! Please enter a number.")
+        continue
+
+    age = int(age_input)
+    gender = input("Enter Gender: ").strip()
+
+    # Determine the age category
+    if 3 <= age <= 12:
+        category = "child"
+    elif 13 <= age <= 19:
+        category = "teenager"
+    elif 20 <= age <= 39:
+        category = "young adult"
+    elif 40 <= age <= 64:
+        category = "middle aged"
+    elif age >= 65:
+        category = "senior"
+    else:
+        category = "unknown"
+
+    # Store user info: key = name, value = [age, gender, age_category]
+    users[name] = [age, gender, category]
+
+    print(f"Added {name}: {users[name]}")
+
+print("\n=== FINAL USER DATA ===")
+print(users)
